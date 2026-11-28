@@ -6,7 +6,9 @@ MySQL / MariaDB dialect for [AdaskoTheBeAsT.Dapper.NodaTime](https://www.nuget.o
 It registers the NodaTime type handlers and shapes every parameter with the matching `MySqlDbType` in addition
 to `DbType`.
 
-Provider client: `MySqlConnector`.
+Provider client: `MySql.Data`.
+
+If your app uses `MySqlConnector`, install `AdaskoTheBeAsT.Dapper.NodaTime.MySqlConnector` instead.
 
 ## Installation
 
@@ -80,7 +82,7 @@ CREATE TABLE Events (
 
 ```csharp
 using Dapper;
-using MySqlConnector;
+using MySql.Data.MySqlClient;
 using NodaTime;
 
 using var connection = new MySqlConnection(connectionString);
@@ -97,11 +99,11 @@ await connection.ExecuteAsync(
 
 ## Target frameworks
 
-`net10.0`, `net9.0`, `net8.0`, `net481`, `net48`, `net472`, `net471`, `net47`, `net462`.
+`net11.0`, `net10.0`, `net481`, `net48`, `net472`.
 
 ## Links
 
 - [Repository and full documentation](https://github.com/AdaskoTheBeAsT/AdaskoTheBeAsT.Dapper.NodaTime)
-- [Upgrading from 5.x to 6.0](https://github.com/AdaskoTheBeAsT/AdaskoTheBeAsT.Dapper.NodaTime/blob/master/MIGRATION.md)
+- [Migration guide](https://github.com/AdaskoTheBeAsT/AdaskoTheBeAsT.Dapper.NodaTime/blob/master/MIGRATION.md)
 - [Core package readme](https://github.com/AdaskoTheBeAsT/AdaskoTheBeAsT.Dapper.NodaTime/blob/master/src/AdaskoTheBeAsT.Dapper.NodaTime/README.md)
 - [MIT License](https://github.com/AdaskoTheBeAsT/AdaskoTheBeAsT.Dapper.NodaTime/blob/master/LICENSE)

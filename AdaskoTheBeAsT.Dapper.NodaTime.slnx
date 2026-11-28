@@ -24,6 +24,7 @@
     <Project Path="src/AdaskoTheBeAsT.Dapper.NodaTime.PostgreSql/AdaskoTheBeAsT.Dapper.NodaTime.PostgreSql.csproj" />
     <Project Path="src/AdaskoTheBeAsT.Dapper.NodaTime.MySql/AdaskoTheBeAsT.Dapper.NodaTime.MySql.csproj" />
     <Project Path="src/AdaskoTheBeAsT.Dapper.NodaTime.Sqlite/AdaskoTheBeAsT.Dapper.NodaTime.Sqlite.csproj" />
+    <Project Path="src/AdaskoTheBeAsT.Dapper.NodaTime.MySqlConnector/AdaskoTheBeAsT.Dapper.NodaTime.MySqlConnector.csproj" />
     <Project Path="src/AdaskoTheBeAsT.Dapper.NodaTime.Oracle/AdaskoTheBeAsT.Dapper.NodaTime.Oracle.csproj" />
   </Folder>
   <Folder Name="/test/" />
@@ -41,6 +42,7 @@
     <Project Path="test/integ/AdaskoTheBeAsT.Dapper.NodaTime.PostgreSql.IntegrationTest/AdaskoTheBeAsT.Dapper.NodaTime.PostgreSql.IntegrationTest.csproj" />
     <Project Path="test/integ/AdaskoTheBeAsT.Dapper.NodaTime.MySql.IntegrationTest/AdaskoTheBeAsT.Dapper.NodaTime.MySql.IntegrationTest.csproj" />
     <Project Path="test/integ/AdaskoTheBeAsT.Dapper.NodaTime.Sqlite.IntegrationTest/AdaskoTheBeAsT.Dapper.NodaTime.Sqlite.IntegrationTest.csproj" />
+    <Project Path="test/integ/AdaskoTheBeAsT.Dapper.NodaTime.MySqlConnector.IntegrationTest/AdaskoTheBeAsT.Dapper.NodaTime.MySqlConnector.IntegrationTest.csproj" />
     <Project Path="test/integ/AdaskoTheBeAsT.Dapper.NodaTime.Oracle.IntegrationTest/AdaskoTheBeAsT.Dapper.NodaTime.Oracle.IntegrationTest.csproj" />
   </Folder>
 </Solution>

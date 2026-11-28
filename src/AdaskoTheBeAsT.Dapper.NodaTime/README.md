@@ -61,9 +61,9 @@ Handlers accept several database representations so the same model works across 
 | NodaTime type | Accepted values |
 | --- | --- |
 | `Instant` | `Instant`, `DateTime`, `DateTimeOffset`, ISO string |
-| `LocalDate` | `LocalDate`, `DateTime`, `DateOnly` (.NET 8+), ISO string |
+| `LocalDate` | `LocalDate`, `DateTime`, `DateOnly` (.NET 10+), ISO string |
 | `LocalDateTime` | `LocalDateTime`, `DateTime`, ISO string |
-| `LocalTime` | `LocalTime`, `TimeSpan`, `DateTime`, `TimeOnly` (.NET 8+), ISO string |
+| `LocalTime` | `LocalTime`, `TimeSpan`, `DateTime`, `TimeOnly` (.NET 10+), ISO string |
 | `OffsetDateTime` | `OffsetDateTime`, `DateTimeOffset`, `DateTime` (treated as UTC), ISO string |
 | `Offset` | `Offset`, `int`, `long`, `decimal` (seconds) |
 | `Duration` | `Duration`, `long`, `int`, `decimal` (nanoseconds) |
@@ -105,10 +105,10 @@ in your domain layer.
 
 ## Target frameworks
 
-`net10.0`, `net9.0`, `net8.0`, `netstandard2.1`, `netstandard2.0`, `net481`, `net48`, `net472`, `net471`, `net47`, `net462`.
+`net11.0`, `net10.0`, `netstandard2.1`, `netstandard2.0`, `net481`, `net48`, `net472`.
 
 ## Links
 
 - [Repository and full documentation](https://github.com/AdaskoTheBeAsT/AdaskoTheBeAsT.Dapper.NodaTime)
-- [Upgrading from 5.x to 6.0](https://github.com/AdaskoTheBeAsT/AdaskoTheBeAsT.Dapper.NodaTime/blob/master/MIGRATION.md)
+- [Migration guide](https://github.com/AdaskoTheBeAsT/AdaskoTheBeAsT.Dapper.NodaTime/blob/master/MIGRATION.md)
 - [MIT License](https://github.com/AdaskoTheBeAsT/AdaskoTheBeAsT.Dapper.NodaTime/blob/master/LICENSE)

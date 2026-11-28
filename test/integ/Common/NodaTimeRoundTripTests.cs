@@ -16,11 +16,10 @@ namespace AdaskoTheBeAsT.Dapper.NodaTime.IntegrationTests.Common
         public async Task All_supported_types_round_tripAsync()
         {
             var expected = TestRow.Create();
-#if NET8_0_OR_GREATER
-            await using var connection = OpenConnection();
-#endif
-#if NET462_OR_GREATER
+#if NETFRAMEWORK
             using var connection = OpenConnection();
+#else
+            await using var connection = OpenConnection();
 #endif
             await connection.OpenAsync(TestCancellation.Token);
             await connection.ExecuteAsync("DELETE FROM NodaTimeRoundTrip");
@@ -48,11 +47,10 @@ namespace AdaskoTheBeAsT.Dapper.NodaTime.IntegrationTests.Common
         public async Task Nullable_reference_types_round_trip_as_nullAsync()
         {
             var row = new TestRow { Id = 2 };
-#if NET8_0_OR_GREATER
-            await using var connection = OpenConnection();
-#endif
-#if NET462_OR_GREATER
+#if NETFRAMEWORK
             using var connection = OpenConnection();
+#else
+            await using var connection = OpenConnection();
 #endif
             await connection.OpenAsync(TestCancellation.Token);
             await connection.ExecuteAsync($"DELETE FROM NodaTimeRoundTrip WHERE Id = {ParameterPrefix}Id", row);

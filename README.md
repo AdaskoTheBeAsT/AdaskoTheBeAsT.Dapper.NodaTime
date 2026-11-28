@@ -14,6 +14,7 @@
 
 - [Why This Library?](#why-this-library)
 - [Packages](#packages)
+- [What's New (Unreleased)](#whats-new-unreleased)
 - [What's New in 6.0](#whats-new-in-60)
 - [Quick Start](#quick-start)
 - [Supported Types](#supported-types)
@@ -35,24 +36,30 @@ Working with dates and times is hard. Working with them across database boundari
 - ✅ **Type-safe** date/time round-trips across your data layer
 - ✅ **Explicit database dialects** - one package per provider, no guessing
 - ✅ **Native parameter types** (`SqlDbType`, `NpgsqlDbType`, `MySqlDbType`, `SqliteType`, `OracleDbType`), not just `DbType`
-- ✅ **Integration-tested** against real SQL Server, PostgreSQL, MySQL, Oracle and SQLite instances (Testcontainers), with 100% line and branch coverage
-- ✅ **Broad TFM span** - .NET Framework 4.6.2+ through .NET 10, plus netstandard2.0/2.1
+- ✅ **Integration-tested** against SQL Server, PostgreSQL, MySQL (both clients), Oracle and SQLite
+- ✅ **Framework support** - .NET 10 and 11, .NET Framework 4.7.2/4.8/4.8.1, plus .NET Standard 2.0/2.1 for the core
 - ✅ **Actively maintained** continuation of the original Dapper-NodaTime project
 
 ## Packages
 
-Install exactly one provider package; it pulls the core package in transitively.
+Install the provider package that matches your ADO.NET client. It pulls in the core package.
 
 | Package | Provider client | NuGet |
 | --- | --- | --- |
 | [`AdaskoTheBeAsT.Dapper.NodaTime`](src/AdaskoTheBeAsT.Dapper.NodaTime/README.md) | none (core handlers only) | [![NuGet](https://img.shields.io/nuget/v/AdaskoTheBeAsT.Dapper.NodaTime.svg)](https://www.nuget.org/packages/AdaskoTheBeAsT.Dapper.NodaTime/) |
 | [`...SqlServer`](src/AdaskoTheBeAsT.Dapper.NodaTime.SqlServer/README.md) | `Microsoft.Data.SqlClient` | [![NuGet](https://img.shields.io/nuget/v/AdaskoTheBeAsT.Dapper.NodaTime.SqlServer.svg)](https://www.nuget.org/packages/AdaskoTheBeAsT.Dapper.NodaTime.SqlServer/) |
 | [`...PostgreSql`](src/AdaskoTheBeAsT.Dapper.NodaTime.PostgreSql/README.md) | `Npgsql` | [![NuGet](https://img.shields.io/nuget/v/AdaskoTheBeAsT.Dapper.NodaTime.PostgreSql.svg)](https://www.nuget.org/packages/AdaskoTheBeAsT.Dapper.NodaTime.PostgreSql/) |
-| [`...MySql`](src/AdaskoTheBeAsT.Dapper.NodaTime.MySql/README.md) | `MySqlConnector` | [![NuGet](https://img.shields.io/nuget/v/AdaskoTheBeAsT.Dapper.NodaTime.MySql.svg)](https://www.nuget.org/packages/AdaskoTheBeAsT.Dapper.NodaTime.MySql/) |
+| [`...MySql`](src/AdaskoTheBeAsT.Dapper.NodaTime.MySql/README.md) | `MySql.Data` | [![NuGet](https://img.shields.io/nuget/v/AdaskoTheBeAsT.Dapper.NodaTime.MySql.svg)](https://www.nuget.org/packages/AdaskoTheBeAsT.Dapper.NodaTime.MySql/) |
+| [`...MySqlConnector`](src/AdaskoTheBeAsT.Dapper.NodaTime.MySqlConnector/README.md) | `MySqlConnector` | [![NuGet](https://img.shields.io/nuget/v/AdaskoTheBeAsT.Dapper.NodaTime.MySqlConnector.svg)](https://www.nuget.org/packages/AdaskoTheBeAsT.Dapper.NodaTime.MySqlConnector/) |
 | [`...Sqlite`](src/AdaskoTheBeAsT.Dapper.NodaTime.Sqlite/README.md) | `Microsoft.Data.Sqlite` | [![NuGet](https://img.shields.io/nuget/v/AdaskoTheBeAsT.Dapper.NodaTime.Sqlite.svg)](https://www.nuget.org/packages/AdaskoTheBeAsT.Dapper.NodaTime.Sqlite/) |
 | [`...Oracle`](src/AdaskoTheBeAsT.Dapper.NodaTime.Oracle/README.md) | `Oracle.ManagedDataAccess[.Core]` | [![NuGet](https://img.shields.io/nuget/v/AdaskoTheBeAsT.Dapper.NodaTime.Oracle.svg)](https://www.nuget.org/packages/AdaskoTheBeAsT.Dapper.NodaTime.Oracle/) |
 
-Upgrading from 5.x? See [MIGRATION.md](MIGRATION.md).
+## What's New (Unreleased)
+
+- Separate MySQL packages for `MySql.Data` and `MySqlConnector`. In 6.0, the `...MySql` package used `MySqlConnector`. To keep that client, switch to `...MySqlConnector` and its registration class.
+- .NET 11 support and updated database client dependencies. Check [Framework Support](#framework-support) for the new target list before upgrading.
+
+See the [changelog](CHANGELOG.md) and [migration guide](MIGRATION.md) for upgrade details.
 
 ## What's New in 6.0
 
@@ -106,6 +113,7 @@ SqlServerDapperNodaTimeSetup.Register(DateTimeZoneProviders.Tzdb);
 
 One call registers handlers for all supported NodaTime types. Other providers expose the same shape:
 `PostgreSqlDapperNodaTimeSetup.Register`, `MySqlDapperNodaTimeSetup.Register`,
+`MySqlConnectorDapperNodaTimeSetup.Register`,
 `SqliteDapperNodaTimeSetup.Register`, `OracleDapperNodaTimeSetup.Register`.
 
 Pick the time zone provider that matches your deployment:
@@ -151,6 +159,7 @@ var events = await connection.QueryAsync<Event>(
 ## Supported Types
 
 Column types below are what each provider package writes parameters as (native provider type in parentheses).
+Both MySQL clients use the same column types and `MySqlDbType` member names.
 
 | NodaTime type | SQL Server | PostgreSQL | MySQL | SQLite | Oracle |
 | --- | --- | --- | --- | --- | --- |
@@ -172,9 +181,9 @@ Reading is deliberately permissive, so the same model works across providers and
 | NodaTime type | Accepted database values |
 | --- | --- |
 | `Instant` | `Instant`, `DateTime`, `DateTimeOffset`, ISO string |
-| `LocalDate` | `LocalDate`, `DateTime`, `DateOnly` (.NET 8+), ISO string |
+| `LocalDate` | `LocalDate`, `DateTime`, `DateOnly` (.NET 10+), ISO string |
 | `LocalDateTime` | `LocalDateTime`, `DateTime`, ISO string |
-| `LocalTime` | `LocalTime`, `TimeSpan`, `DateTime`, `TimeOnly` (.NET 8+), ISO string |
+| `LocalTime` | `LocalTime`, `TimeSpan`, `DateTime`, `TimeOnly` (.NET 10+), ISO string |
 | `OffsetDateTime` | `OffsetDateTime`, `DateTimeOffset`, `DateTime` (treated as UTC), ISO string |
 | `Offset` | `Offset`, `int`, `long`, `decimal` (seconds) |
 | `Duration` | `Duration`, `long`, `int`, `decimal` (nanoseconds) |
@@ -345,21 +354,23 @@ parameter actually belongs to that provider.
 
 | Package | Target frameworks |
 | --- | --- |
-| Core | `net10.0`, `net9.0`, `net8.0`, `netstandard2.1`, `netstandard2.0`, `net481`, `net48`, `net472`, `net471`, `net47`, `net462` |
-| SqlServer, PostgreSql, MySql, Sqlite | `net10.0`, `net9.0`, `net8.0`, `net481`, `net48`, `net472`, `net471`, `net47`, `net462` |
-| Oracle | `net10.0`, `net9.0`, `net8.0`, `net481`, `net48`, `net472` |
+| Core | `net11.0`, `net10.0`, `netstandard2.1`, `netstandard2.0`, `net481`, `net48`, `net472` |
+| SqlServer, PostgreSql, MySql, MySqlConnector, Sqlite, Oracle | `net11.0`, `net10.0`, `net481`, `net48`, `net472` |
 
 ## Building and Testing
+
+Use the .NET 11 SDK to build. Tests run on Microsoft.Testing.Platform. Use Windows to run the .NET Framework targets.
 
 ```powershell
 dotnet build AdaskoTheBeAsT.Dapper.NodaTime.slnx
 
-# unit tests (all target frameworks)
-dotnet test test/unit/AdaskoTheBeAsT.Dapper.NodaTime.SqlServer.Test
+# SQL Server tests (some require Docker)
+dotnet test --project test/unit/AdaskoTheBeAsT.Dapper.NodaTime.SqlServer.Test
 
 # integration tests (Docker required, except SQLite)
-dotnet test test/integ/AdaskoTheBeAsT.Dapper.NodaTime.Sqlite.IntegrationTest
-dotnet test test/integ/AdaskoTheBeAsT.Dapper.NodaTime.PostgreSql.IntegrationTest
+dotnet test --project test/integ/AdaskoTheBeAsT.Dapper.NodaTime.Sqlite.IntegrationTest
+dotnet test --project test/integ/AdaskoTheBeAsT.Dapper.NodaTime.MySql.IntegrationTest
+dotnet test --project test/integ/AdaskoTheBeAsT.Dapper.NodaTime.MySqlConnector.IntegrationTest
 ```
 
 Integration tests spin up real databases with [Testcontainers](https://dotnet.testcontainers.org/)

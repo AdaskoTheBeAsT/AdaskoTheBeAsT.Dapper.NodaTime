@@ -26,7 +26,6 @@ namespace AdaskoTheBeAsT.Dapper.NodaTime.Sqlite.IntegrationTest
 
         public void Dispose() => _schemaOwner.Dispose();
 
-#if NET8_0_OR_GREATER
         public async ValueTask InitializeAsync()
         {
             SqliteDapperNodaTimeSetup.Register(DateTimeZoneProviders.Tzdb);
@@ -35,23 +34,14 @@ namespace AdaskoTheBeAsT.Dapper.NodaTime.Sqlite.IntegrationTest
             await _schemaOwner.ExecuteAsync(sql);
         }
 
+#if NETFRAMEWORK
+        public ValueTask DisposeAsync()
+        {
+            Dispose();
+            return default;
+        }
+#else
         public ValueTask DisposeAsync() => _schemaOwner.DisposeAsync();
-#endif
-
-#if NET462_OR_GREATER
-        public async Task InitializeAsync()
-        {
-            SqliteDapperNodaTimeSetup.Register(DateTimeZoneProviders.Tzdb);
-            var sql = await SchemaResource.ReadAsync(typeof(SqliteFixture).Assembly, TestCancellation.Token);
-            await _schemaOwner.OpenAsync(TestCancellation.Token);
-            await _schemaOwner.ExecuteAsync(sql);
-        }
-
-        public Task DisposeAsync()
-        {
-            _schemaOwner.Dispose();
-            return Task.CompletedTask;
-        }
 #endif
     }
 }

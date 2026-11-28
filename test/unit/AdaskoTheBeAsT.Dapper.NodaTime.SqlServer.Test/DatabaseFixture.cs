@@ -54,43 +54,29 @@ namespace AdaskoTheBeAsT.Dapper.NodaTime.SqlServer.Test
 
         public string ConnectionString { get; private set; } = string.Empty;
 
-#if NET8_0_OR_GREATER
         public async ValueTask InitializeAsync()
-#else
-        public async Task InitializeAsync()
-#endif
         {
-#if NET8_0_OR_GREATER
             await _msSqlContainer.StartAsync(TestContext.Current.CancellationToken).ConfigureAwait(false);
-#else
-            await _msSqlContainer.StartAsync().ConfigureAwait(false);
-#endif
             await CreateDatabaseAsync().ConfigureAwait(false);
 
             ConnectionString = BuildConnectionString(DatabaseName);
         }
 
-#if NET8_0_OR_GREATER
         public ValueTask DisposeAsync() => _msSqlContainer.DisposeAsync();
-#else
-        public Task DisposeAsync() => _msSqlContainer.DisposeAsync().AsTask();
-#endif
 
         private async Task CreateDatabaseAsync()
         {
-#if NET8_0_OR_GREATER
-            await using var connection = new SqlConnection(_msSqlContainer.GetConnectionString());
-            await connection.OpenAsync(TestContext.Current.CancellationToken).ConfigureAwait(false);
-            await using var command = connection.CreateCommand();
-            command.CommandText = CreateDatabaseSql;
-            await command.ExecuteNonQueryAsync(TestContext.Current.CancellationToken).ConfigureAwait(false);
-#else
+#if NETFRAMEWORK
             using var connection = new SqlConnection(_msSqlContainer.GetConnectionString());
-            await connection.OpenAsync().ConfigureAwait(false);
             using var command = connection.CreateCommand();
-            command.CommandText = CreateDatabaseSql;
-            await command.ExecuteNonQueryAsync().ConfigureAwait(false);
+#else
+            await using var connection = new SqlConnection(_msSqlContainer.GetConnectionString());
+            await using var command = connection.CreateCommand();
 #endif
+            var cancellationToken = TestContext.Current.CancellationToken;
+            await connection.OpenAsync(cancellationToken).ConfigureAwait(false);
+            command.CommandText = CreateDatabaseSql;
+            await command.ExecuteNonQueryAsync(cancellationToken).ConfigureAwait(false);
         }
 
         private string BuildConnectionString(string databaseName)

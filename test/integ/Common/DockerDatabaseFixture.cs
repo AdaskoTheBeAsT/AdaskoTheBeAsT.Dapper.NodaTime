@@ -32,7 +32,6 @@ namespace AdaskoTheBeAsT.Dapper.NodaTime.IntegrationTests.Common
 
         protected int MappedPort => _container.GetMappedPublicPort(Port);
 
-#if NET8_0_OR_GREATER
         public async ValueTask InitializeAsync()
         {
             await _container.StartAsync(TestCancellation.Token);
@@ -46,22 +45,6 @@ namespace AdaskoTheBeAsT.Dapper.NodaTime.IntegrationTests.Common
             await DisposeAsyncCore();
             GC.SuppressFinalize(this);
         }
-#endif
-
-#if NET462_OR_GREATER
-        public async Task InitializeAsync()
-        {
-            await _container.StartAsync(TestCancellation.Token);
-            ConfigureHandlers();
-            await WaitForDatabaseAsync();
-            await ApplySchemaAsync();
-        }
-
-        public async Task DisposeAsync()
-        {
-            await DisposeAsyncCore();
-        }
-#endif
 
         public abstract DbConnection OpenConnection();
 
@@ -76,11 +59,10 @@ namespace AdaskoTheBeAsT.Dapper.NodaTime.IntegrationTests.Common
             {
                 try
                 {
-#if NET8_0_OR_GREATER
-                    await using var connection = OpenConnection();
-#endif
-#if NET462_OR_GREATER
+#if NETFRAMEWORK
                     using var connection = OpenConnection();
+#else
+                    await using var connection = OpenConnection();
 #endif
                     await connection.OpenAsync(TestCancellation.Token);
                     return;
@@ -98,11 +80,10 @@ namespace AdaskoTheBeAsT.Dapper.NodaTime.IntegrationTests.Common
         private async Task ApplySchemaAsync()
         {
             var sql = await SchemaResource.ReadAsync(GetType().Assembly, TestCancellation.Token);
-#if NET8_0_OR_GREATER
-            await using var connection = OpenConnection();
-#endif
-#if NET462_OR_GREATER
+#if NETFRAMEWORK
             using var connection = OpenConnection();
+#else
+            await using var connection = OpenConnection();
 #endif
             await connection.OpenAsync(TestCancellation.Token);
             await connection.ExecuteAsync(sql);
