@@ -5,7 +5,7 @@
 Oracle dialect for [AdaskoTheBeAsT.Dapper.NodaTime](https://www.nuget.org/packages/AdaskoTheBeAsT.Dapper.NodaTime/).
 It registers the NodaTime type handlers and shapes every parameter with the matching `OracleDbType`.
 
-Provider client: `Oracle.ManagedDataAccess.Core` on .NET 8+, `Oracle.ManagedDataAccess` on .NET Framework.
+Provider client: `Oracle.ManagedDataAccess.Core` on .NET 10 and 11, `Oracle.ManagedDataAccess` on .NET Framework.
 
 ## Installation
 
@@ -88,11 +88,11 @@ Oracle uses `:` for bind parameters; keep `BindByName` in mind when a command ha
 
 ## Target frameworks
 
-`net10.0`, `net9.0`, `net8.0`, `net481`, `net48`, `net472`.
+`net11.0`, `net10.0`, `net481`, `net48`, `net472`.
 
 ## Links
 
 - [Repository and full documentation](https://github.com/AdaskoTheBeAsT/AdaskoTheBeAsT.Dapper.NodaTime)
-- [Upgrading from 5.x to 6.0](https://github.com/AdaskoTheBeAsT/AdaskoTheBeAsT.Dapper.NodaTime/blob/master/MIGRATION.md)
+- [Migration guide](https://github.com/AdaskoTheBeAsT/AdaskoTheBeAsT.Dapper.NodaTime/blob/master/MIGRATION.md)
 - [Core package readme](https://github.com/AdaskoTheBeAsT/AdaskoTheBeAsT.Dapper.NodaTime/blob/master/src/AdaskoTheBeAsT.Dapper.NodaTime/README.md)
 - [MIT License](https://github.com/AdaskoTheBeAsT/AdaskoTheBeAsT.Dapper.NodaTime/blob/master/LICENSE)

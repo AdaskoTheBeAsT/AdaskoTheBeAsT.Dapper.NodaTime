@@ -46,7 +46,7 @@ namespace AdaskoTheBeAsT.Dapper.NodaTime.SqlServer.Test
             new DurationHandler(_configuration).Parse(123m).Should().Be(Duration.FromNanoseconds(123));
         }
 
-#if NET8_0_OR_GREATER
+#if NET10_0_OR_GREATER
         [Fact]
         public void Handlers_ParseDateOnlyAndTimeOnlyValues()
         {

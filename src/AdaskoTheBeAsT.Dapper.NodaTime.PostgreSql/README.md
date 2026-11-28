@@ -100,12 +100,12 @@ await connection.ExecuteAsync(
 
 ## Target frameworks
 
-`net10.0`, `net9.0`, `net8.0`, `net481`, `net48`, `net472`, `net471`, `net47`, `net462`.
-`Npgsql` 10.x is used on .NET 8+ and `Npgsql` 8.x on .NET Framework targets.
+`net11.0`, `net10.0`, `net481`, `net48`, `net472`.
+`Npgsql` 11.x is used on .NET 11, 10.x on .NET 10, and 8.x on .NET Framework.
 
 ## Links
 
 - [Repository and full documentation](https://github.com/AdaskoTheBeAsT/AdaskoTheBeAsT.Dapper.NodaTime)
-- [Upgrading from 5.x to 6.0](https://github.com/AdaskoTheBeAsT/AdaskoTheBeAsT.Dapper.NodaTime/blob/master/MIGRATION.md)
+- [Migration guide](https://github.com/AdaskoTheBeAsT/AdaskoTheBeAsT.Dapper.NodaTime/blob/master/MIGRATION.md)
 - [Core package readme](https://github.com/AdaskoTheBeAsT/AdaskoTheBeAsT.Dapper.NodaTime/blob/master/src/AdaskoTheBeAsT.Dapper.NodaTime/README.md)
 - [MIT License](https://github.com/AdaskoTheBeAsT/AdaskoTheBeAsT.Dapper.NodaTime/blob/master/LICENSE)

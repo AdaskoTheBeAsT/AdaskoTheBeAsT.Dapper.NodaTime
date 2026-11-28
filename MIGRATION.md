@@ -1,11 +1,52 @@
-# Migration to 6.0
+# Migration Guide
+
+## Upgrading from 6.0 to the next release
+
+### Choose the package for your MySQL client
+
+In 6.0, `AdaskoTheBeAsT.Dapper.NodaTime.MySql` used `MySqlConnector`. It now uses Oracle's `MySql.Data`.
+If you want to keep using `MySqlConnector`, replace the old provider package with
+`AdaskoTheBeAsT.Dapper.NodaTime.MySqlConnector`. Keep `using MySqlConnector;` and your client
+connection code, then change your handler registration:
+
+```csharp
+using AdaskoTheBeAsT.Dapper.NodaTime.MySqlConnector;
+using NodaTime;
+
+MySqlConnectorDapperNodaTimeSetup.Register(DateTimeZoneProviders.Tzdb);
+```
+
+If you register a configuration directly, use `MySqlConnectorNodaTimeConfiguration`. Update any explicit
+`MySqlConnector` dependency to match the new package's `[3.0.0,4.0.0)` range.
+
+If you prefer `MySql.Data`, keep `AdaskoTheBeAsT.Dapper.NodaTime.MySql` and
+`MySqlDapperNodaTimeSetup.Register(...)`, and switch your client imports to `MySql.Data.MySqlClient`.
+Check your connection string options against the new client. Neither path requires a schema change:
+both packages use the same MySQL column types and still normalize `OffsetDateTime` to UTC.
+
+### Check target frameworks and dependency pins
+
+- Provider packages now target .NET 10 and 11 and .NET Framework 4.7.2, 4.8 and 4.8.1.
+  If your application is on .NET 8/9 or .NET Framework 4.6.2/4.7/4.7.1, retarget it before updating
+  the provider package or stay on 6.0. The core still ships .NET Standard 2.0/2.1 assets, but
+  those assets do not handle `DateOnly` or `TimeOnly`. Use a `DateTime`, `TimeSpan` (for `LocalTime`),
+  or an ISO string instead.
+- The new minimums are Dapper 2.1.100 and NodaTime 3.3.7. Check explicit or centrally managed
+  database client versions too, especially `Microsoft.Data.SqlClient` (8.x), `Npgsql` (11.x on
+  .NET 11, 10.x on .NET 10 and 8.x on .NET Framework), and `Microsoft.Data.Sqlite` (11.x on
+  .NET 11 and 10.x on the other supported targets).
+
+## Upgrading from 5.x to 6.0
 
 Version 6.0 splits the single `AdaskoTheBeAsT.Dapper.NodaTime` package into a provider-agnostic core plus one
 package per database dialect. The version number jumps from 5.x to 6.0 because the public API and the
 parameter shaping behaviour both change in ways that require code edits.
 
+The steps below describe the 6.0 release. If you are upgrading beyond 6.0, also apply the changes above.
+
 ## Table of contents
 
+- [Upgrading from 6.0 to the next release](#upgrading-from-60-to-the-next-release)
 - [Why the major bump](#why-the-major-bump)
 - [Step 1: install a provider package](#step-1-install-a-provider-package)
 - [Step 2: replace the setup call](#step-2-replace-the-setup-call)

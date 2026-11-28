@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Data.Common;
 using System.Globalization;
 using AdaskoTheBeAsT.Dapper.NodaTime.IntegrationTests.Common;
-using MySqlConnector;
+using MySql.Data.MySqlClient;
 using NodaTime;
 
 namespace AdaskoTheBeAsT.Dapper.NodaTime.MySql.IntegrationTest

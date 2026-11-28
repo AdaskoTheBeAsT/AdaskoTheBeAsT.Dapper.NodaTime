@@ -8,7 +8,7 @@ namespace AdaskoTheBeAsT.Dapper.NodaTime.SqlServer.Test
         public DbVendorLibraryTestData()
         {
             Add(DbVendorLibrary.MicrosoftSqlServer);
-#if NET462_OR_GREATER
+#if NET472_OR_GREATER
             Add(DbVendorLibrary.SystemSqlServer);
 #endif
         }

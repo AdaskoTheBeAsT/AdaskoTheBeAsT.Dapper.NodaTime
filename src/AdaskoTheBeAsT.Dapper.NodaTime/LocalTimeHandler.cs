@@ -34,7 +34,7 @@ namespace AdaskoTheBeAsT.Dapper.NodaTime
                 return LocalTime.FromTicksSinceMidnight(dateTime.TimeOfDay.Ticks);
             }
 
-#if NET8_0_OR_GREATER
+#if NET10_0_OR_GREATER
             if (value is TimeOnly timeOnly)
             {
                 return LocalTime.FromTimeOnly(timeOnly);
