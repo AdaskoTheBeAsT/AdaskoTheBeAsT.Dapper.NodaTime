@@ -23,6 +23,7 @@ jobs:
       solution_name: ${{ vars.SOLUTION_NAME }}
       sonar_organization: ${{ vars.SONAR_ORGANIZATION }}
       sonar_project_key: ${{ vars.SONAR_PROJECT_KEY }}
+      test_frameworks: ${{ vars.TEST_FRAMEWORKS }}
       tool_version_dotnet_coverage: ${{ vars.TOOL_VERSION_DOTNET_COVERAGE }}
       tool_version_reportgenerator: ${{ vars.TOOL_VERSION_REPORTGENERATOR }}
       tool_version_resharper: ${{ vars.TOOL_VERSION_RESHARPER }}
